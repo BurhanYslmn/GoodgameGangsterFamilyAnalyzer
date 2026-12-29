@@ -56,7 +56,7 @@ Game data is stored in the browser's session storage; no telemetry is used. The 
 
 ---
 
-*Resmî olmayan hayran projesi / Unofficial fan project · Chrome 118+ · Manifest V3*
+*Unofficial project · Chrome 118+ · Manifest V3*
 
 ## 💜 Geliştiriciyi Destekle / Support the Developer
 
