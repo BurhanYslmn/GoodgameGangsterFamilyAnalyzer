@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Goodgame Gangster Family Analyzer</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="brand-header">
+    <img class="brand" src="icons/icon48.png" alt="">
+    <h1>Goodgame Gangster<br>Family Analyzer</h1>
+    <div class="version-controls">
+      <small>v0.3.5</small>
+      <button id="refresh" type="button" aria-label="Refresh Gold Donated and Activity Today" title="Refresh Gold Donated and Activity Today" disabled><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M6.1 7.3A7 7 0 0 1 20 12M4 12a7 7 0 0 0 13.9 4.7"/></svg></button>
+    </div>
+  </header>
+  <div class="modes" role="group" aria-label="Family leaderboard">
+    <button data-kind="gold" aria-pressed="true"><img src="icons/gold.png" alt="">Gold Donated</button>
+    <button data-kind="activity" aria-pressed="false"><img src="icons/activity.png" alt="">Activity Today</button>
+  </div>
+  <section class="leaders">
+    <div class="heading"><strong id="leader-title">Gold Donated</strong><span id="frequency">Manual</span></div>
+    <div class="leader-list">
+      <table id="leader-table" aria-label="Family leaderboard">
+        <thead><tr><th>Rank</th><th>Member</th><th><div class="value-heading"><span id="value-title">Gold</span><button id="activity-filter" type="button" aria-label="Show members below 300 points" aria-pressed="false" title="Show members below 300 points" hidden><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></th></tr></thead>
+        <tbody id="leader-rows"></tbody>
+      </table>
+    </div>
+    <p class="note" id="leader-status" role="status"></p>
+  </section>
+  <section class="war">
+    <button id="find" disabled>Analyze Opponents</button>
+    <div id="scan-progress" hidden>
+      <div class="progress-label"><span id="progress-count"></span><strong id="progress-percent"></strong></div>
+      <progress id="progress" aria-label="Opponent analysis progress"></progress>
+    </div>
+    <p class="note" id="war-status" role="status"></p>
+    <button class="retry" id="retry-scan" hidden>Retry failed families</button>
+    <section id="own" class="family-card" aria-label="Your family" hidden>
+      <div class="family-title"><img src="icons/icon48.png" alt=""><div><span class="eyebrow">Your family</span><strong id="own-name"></strong></div></div>
+      <div class="family-stats"><div><span>Rank</span><strong id="own-rank"></strong></div><div><span>Members</span><strong id="own-count"></strong></div></div>
+    </section>
+    <div id="results" hidden>
+      <div class="sort"><label for="sort">Sort by</label><select id="sort"><option value="rank">Family rank</option><option value="highest">Highest win rate</option><option value="lowest">Lowest win rate</option></select></div>
+      <div class="result-list"><table aria-label="Family matchups"><thead><tr><th>Rank</th><th>Family</th><th>Est. win %</th></tr></thead><tbody id="war-rows"></tbody></table></div>
+      <p class="note formula">Highest level vs. highest, in descending order. Not actual win probability.</p>
+    </div>
+  </section>
+  <script src="popup.js" type="module"></script>
+</body>
+</html>
